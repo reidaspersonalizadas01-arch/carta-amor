@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Para Minha Morena ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ffd6e0,#fff0f5);
+font-family:'Dancing Script', cursive;
+overflow:hidden;
+}
+
+/* CARTA FECHADA */
+
+.carta{
+position:relative;
+width:380px;
+text-align:center;
+}
+
+.envelope{
+width:100%;
+cursor:pointer;
+filter:drop-shadow(0 10px 20px rgba(0,0,0,0.25));
+transition:0.3s;
+}
+
+.envelope:hover{
+transform:scale(1.05);
+}
+
+.texto{
+position:absolute;
+bottom:-70px;
+left:50%;
+transform:translateX(-50%);
+font-size:28px;
+color:#444;
+text-align:center;
+line-height:1.3;
+white-space:nowrap;
+}
+
+/* CARTA ABERTA */
+
+.letter{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%) scale(0);
+width:90%;
+height:90%;
+background:#fffdf7;
+border-radius:20px;
+padding:60px;
+overflow:auto;
+box-shadow:0 30px 60px rgba(0,0,0,0.3);
+transition:1s;
+}
+
+.letter.open{
+transform:translate(-50%,-50%) scale(1);
+}
+
+h1{
+font-family:'Great Vibes';
+font-size:72px;
+text-align:center;
+margin-top:0;
+white-space:nowrap;
+}
+
+p{
+font-size:28px;
+max-width:900px;
+margin:auto;
+line-height:1.7;
+text-align:center;
+}
+
+/* GALERIA */
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:35px;
+margin-top:50px;
+justify-items:center;
+}
+
+.gallery img{
+width:260px;
+border-radius:20px;
+box-shadow:0 15px 30px rgba(0,0,0,0.25);
+transition:0.35s;
+}
+
+.gallery img:hover{
+transform:scale(1.08);
+}
+
+/* CONTADOR */
+
+.counter{
+text-align:center;
+font-size:32px;
+margin-top:50px;
+}
+
+/* CORAÇÕES */
+
+.hearts{
+position:absolute;
+width:100%;
+height:100%;
+pointer-events:none;
+}
+
+.heart{
+position:absolute;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh)}
+100%{transform:translateY(-10vh)}
+}
+
+/* PETALAS */
+
+.petal{
+position:absolute;
+font-size:24px;
+animation:fall 8s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10vh) rotate(0deg)}
+100%{transform:translateY(100vh) rotate(360deg)}
+}
+
+/* MOBILE */
+
+@media (max-width:700px){
+
+.carta{
+width:280px;
+}
+
+.texto{
+font-size:22px;
+bottom:-55px;
+}
+
+h1{
+font-size:50px;
+}
+
+p{
+font-size:22px;
+}
+
+.gallery{
+grid-template-columns:repeat(2,1fr);
+gap:20px;
+}
+
+.gallery img{
+width:140px;
+}
+
+.counter{
+font-size:24px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+<div id="petals"></div>
+
+<div class="carta">
+
+<img src="envelope.png" id="envelope" class="envelope">
+
+<div class="texto">
+De: Seu Momo ❤️<br>
+Para: Minha Morena
+</div>
+
+</div>
+
+<div class="letter" id="letter">
+
+<h1>Minha Morena</h1>
+
+<p id="text"></p>
+
+<div class="gallery">
+
+<img src="foto1.jpeg">
+<img src="foto2.jpeg">
+<img src="foto3.jpeg">
+
+<img src="foto4.jpeg">
+<img src="foto5.jpeg">
+<img src="foto6.jpeg">
+
+</div>
+
+<div class="counter">
+Estamos juntos há ❤️ <span id="days"></span> dias
+</div>
+
+</div>
+
+<audio id="music" loop>
+<source src="musica.mp3">
+</audio>
+
+<script>
+
+const envelope=document.getElementById("envelope")
+const letter=document.getElementById("letter")
+const text=document.getElementById("text")
+const music=document.getElementById("music")
+
+const message=`Oi minha gatinha, espero que goste desse mimo.
+
+Foi complicado fazer isso mas valeu a pena.
+
+Obrigado por ser essa parceira incrível em todos os momentos.
+
+Quase três anos com essa mulher maravilhosa por quem eu faria tudo.
+
+Há 1065 dias minha vida ficou melhor.
+
+Que Deus continue nos abençoando até o altar, maternidade e muito além.
+
+Te amo demais.
+
+Ass: Seu Momo ❤️`
+
+let i=0
+
+function typeWriter(){
+
+if(i<message.length){
+text.innerHTML+=message.charAt(i)
+i++
+setTimeout(typeWriter,40)
+}
+
+}
+
+envelope.onclick=()=>{
+
+document.querySelector(".carta").style.display="none"
+
+setTimeout(()=>{
+
+letter.classList.add("open")
+music.play()
+typeWriter()
+
+},500)
+
+}
+
+/* CONTADOR */
+
+const startDate=new Date("2023-04-10")
+
+function updateDays(){
+
+const now=new Date()
+const diff=now-startDate
+const days=Math.floor(diff/(1000*60*60*24))
+
+document.getElementById("days").innerText=days
+
+}
+
+updateDays()
+setInterval(updateDays,1000)
+
+/* CORAÇÕES */
+
+function createHeart(){
+
+const heart=document.createElement("div")
+
+heart.className="heart"
+heart.innerHTML="❤️"
+
+heart.style.left=Math.random()*100+"%"
+heart.style.fontSize=(20+Math.random()*30)+"px"
+
+document.getElementById("hearts").appendChild(heart)
+
+setTimeout(()=>heart.remove(),6000)
+
+}
+
+setInterval(createHeart,400)
+
+/* PETALAS */
+
+function createPetal(){
+
+const petal=document.createElement("div")
+
+petal.className="petal"
+petal.innerHTML="🌸"
+
+petal.style.left=Math.random()*100+"%"
+petal.style.fontSize=(20+Math.random()*20)+"px"
+
+document.getElementById("petals").appendChild(petal)
+
+setTimeout(()=>petal.remove(),8000)
+
+}
+
+setInterval(createPetal,600)
+
+</script>
+
+</body>
+</html>
